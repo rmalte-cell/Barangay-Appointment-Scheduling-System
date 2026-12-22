@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.A.S.S. | Barangay Appointment Scheduling System</title>
+<style>
+        * {
+            box-sizing: border-box;
+            border-radius: 0;
+        }
+
+        :root {
+            --green: #24584b;
+            --dark: #1e302a;
+            --background: #f4f5f1;
+            --white: #ffffff;
+            --text: #25332d;
+            --muted: #65716a;
+            --line: #d4dbd5;
+            --light: #e8efe9;
+            --gold: #a47635;
+            --red: #a43e36;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font: 15px/1.5 Arial, sans-serif;
+        }
+
+        a {
+            color: var(--green);
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button, .button {
+            border: 1px solid var(--green);
+            background: var(--green);
+            color: white;
+            padding: 11px 17px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .button:hover {
+            background: var(--dark);
+        }
+
+        .secondary {
+            background: white;
+            color: var(--green);
+        }
+
+        .secondary:hover {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid var(--line);
+            padding: 11px;
+            background: white;
+            color: var(--text);
+        }
+
+        input:focus, select:focus, textarea:focus,
+        button:focus-visible, a:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 2px;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        h1 {
+            font: 42px/1.15 Georgia, serif;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font: 28px/1.2 Georgia, serif;
+            margin-bottom: 14px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        .top {
+            background: var(--dark);
+            color: white;
+            padding: 9px 5%;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .header {
+            background: white;
+            padding: 18px 5%;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mark {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border: 2px solid var(--green);
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .brand strong {
+            display: block;
+            font-size: 19px;
+        }
+
+        .brand small {
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav button {
+            color: var(--green);
+            background: white;
+            border: 1px solid transparent;
+            padding: 9px 13px;
+        }
+
+        nav button.active {
+            background: var(--light);
+            border-color: var(--line);
+        }
+
+        nav button:hover {
+            background: var(--light);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 34px 24px 60px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            background: var(--green);
+            color: white;
+            padding: 40px;
+            border-left: 6px solid var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            color: #e1eae3;
+            max-width: 620px;
+        }
+
+        .hero .secondary {
+            margin-top: 8px;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .card, .panel {
+            background: white;
+            border: 1px solid var(--line);
+            padding: 22px;
+        }
+
+        .card .number {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .card p {
+            font-size: 14px;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        label input, label select, label textarea {
+            display: block;
+            margin-top: 6px;
+            font-weight: normal;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 16px;
+        }
+
+        .notice {
+            background: var(--light);
+            border-left: 3px solid var(--green);
+            padding: 12px 15px;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            margin-bottom: 16px;
+            border: 1px solid var(--green);
+            background: var(--light);
+        }
+
+        .hours {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid var(--line);
+            padding: 18px;
+        }
+
+        .stat small {
+            color: var(--muted);
+            font-weight: bold;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .stat strong {
+            display: block;
+            font: 34px Georgia, serif;
+            color: var(--green);
+            margin-top: 8px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            text-align: left;
+        }
+
+        th, td {
+            border-bottom: 1px solid var(--line);
+            padding: 12px 10px;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--light);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            background: var(--light);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .Pending {
+            background: #f5ead3;
+            color: #805815;
+        }
+
+        .Confirmed, .Completed, .Resolved {
+            background: #dcebdc;
+            color: #255537;
+        }
+
+        .Rescheduled {
+            background: #e1e7f3;
+            color: #3d5279;
+        }
+
+        .Cancelled, .Referred {
+            background: #f4dfdc;
+            color: #8c342e;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .toolbar select {
+            width: auto;
+        }
+
+        .small-btn {
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        .empty {
+            color: var(--muted);
+            padding: 18px 0;
+        }
+
+        dialog {
+            width: min(460px, 94%);
+            border: 1px solid var(--line);
+            padding: 24px;
+            color: var(--text);
+        }
+
+        dialog::backdrop {
+            background: #15251dbb;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 20px 5%;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .grid, .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .split {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .hero {
+                padding: 26px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            main {
+                padding: 20px 12px 40px;
+            }
+
+            .grid, .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel, .card {
+                padding: 16px;
+            }
+
+            .header {
+                padding: 14px;
+            }
+
+            nav {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="top">
+    BARANGAY STA. CRUZ · NAGA CITY
+</div>
+
+<header class="header">
+    <div class="brand">
+        <div class="mark">SC</div>
+        <div>
+            <strong>B.A.S.S.</strong>
+            <small>Barangay Appointment Scheduling System</small>
+        </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+        <button data-page="home">Home</button>
+        <button data-page="booking">Appointment</button> 
+        <button data-page="complaint">Complaint</button>
+        <button class="active" data-page="admin">Admin</button>
+    </nav>
+</header>
+
+<main>
+    <div id="message" class="message" role="status"></div>
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin" class="page active">
+        <h1>Admin Dashboard</h1>
+        <p>Staff Portal · Sample Staff</p>
+
+        <div class="stats">
+            <div class="stat">
+                <small>APPOINTMENTS</small>
+                <strong id="totalCount">0</strong>
+            </div>
+            <div class="stat">
+                <small>PENDING</small>
+                <strong id="pendingCount">0</strong>
+            </div>
+            <div class="stat">
+                <small>CONFIRMED</small>
+                <strong id="confirmedCount">0</strong>
+            </div>
+            <div class="stat">
+                <small>COMPLAINTS</small>
+                <strong id="complaintCount">0</strong>
+            </div>
+        </div>
+
+        <div class="panel section">
+            <h2>Appointment Requests</h2>
+
+            <div class="toolbar">
+                <input id="search" placeholder="Search resident or service"
+                       aria-label="Search appointments">
+                <select id="statusFilter" aria-label="Filter status">
+                    <option value="All">All statuses</option>
+                    <option>Pending</option>
+                    <option>Confirmed</option>
+                    <option>Rescheduled</option>
+                    <option>Completed</option>
+                    <option>Cancelled</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Resident</th>
+                            <th>Service</th>
+                            <th>Schedule</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentRows"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel section">
+            <h2>Complaint Records</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Case ID</th>
+                            <th>Complainant</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintRows"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel section">
+            <h2>Daily Schedule</h2>
+            <label>
+                Choose Date
+                <input type="date" id="scheduleDate">
+            </label>
+
+            <div id="scheduleList" class="section"></div>
+        </div>
+
+        <div class="notice">
+            Demonstration dashboard. Admin access is open for
+            project presentation. A live system needs secure login
+            and a shared database.
+        </div>
+    </section>
+</main>
