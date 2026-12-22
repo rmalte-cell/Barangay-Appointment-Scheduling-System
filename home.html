@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.A.S.S. | Barangay Appointment Scheduling System</title>
+    <link rel = "stylesheet" href = "style.css">
+</head>
+<body>
+
+<div class="top">
+    BARANGAY STA. CRUZ · NAGA CITY
+</div>
+
+<header class="header">
+    <div class="brand">
+        <div class="mark">SC</div>
+        <div>
+            <strong>B.A.S.S.</strong>
+            <small>Barangay Appointment Scheduling System</small>
+        </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+        <button class="active" data-page="home">Home</button>
+        <button data-page="booking">Appointment</button>
+        <button data-page="complaint">Complaint</button>
+        <button data-page="admin">Admin</button>
+    </nav>
+</header>
+
+<main>
+
+    <div id="message" class="message" role="status"></div>
+
+    <!-- RESIDENT HOME -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="eyebrow">COMMUNITY SERVICES</div>
+            <h1>Barangay Appointment Scheduling</h1>
+            <p>
+                Request documents, schedule a visit, and submit
+                community concerns through the Barangay Sta. Cruz
+                service portal.
+            </p>
+            <button class="secondary" data-page="booking">
+                Book an appointment
+            </button>
+        </div>
+
+        <h2>Barangay Services</h2>
+
+        <div class="grid">
+            <article class="card">
+                <div class="number">01 / DOCUMENT</div>
+                <h3>Barangay Clearance</h3>
+                <p>Request a clearance for official purposes.</p>
+                <button class="secondary small-btn"
+                        onclick="selectService('Barangay Clearance')">
+                    Request
+                </button>
+            </article>
+
+            <article class="card">
+                <div class="number">02 / DOCUMENT</div>
+                <h3>Certificate of Residency</h3>
+                <p>Request proof of residence in the barangay.</p>
+                <button class="secondary small-btn"
+                        onclick="selectService('Certificate of Residency')">
+                    Request
+                </button>
+            </article>
+
+            <article class="card">
+                <div class="number">03 / DOCUMENT</div>
+                <h3>Certificate of Indigency</h3>
+                <p>Request a certificate for assistance applications.</p>
+                <button class="secondary small-btn"
+                        onclick="selectService('Certificate of Indigency')">
+                    Request
+                </button>
+            </article>
+
+            <article class="card">
+                <div class="number">04 / CONCERN</div>
+                <h3>Community Complaint</h3>
+                <p>Submit a general concern for staff review.</p>
+                <button class="secondary small-btn"
+                        data-page="complaint">
+                    Open form
+                </button>
+            </article>
+        </div>
+
+        <div class="section panel">
+            <h2>Office Hours</h2>
+            <div class="hours">
+                <span>Monday to Friday</span>
+                <span>8:00 AM – 5:00 PM</span>
+            </div>
+            <div class="hours">
+                <span>Lunch break</span>
+                <span>12:00 PM – 1:00 PM</span>
+            </div>
+            <div class="hours">
+                <span>Saturday and Sunday</span>
+                <span>Closed</span>
+            </div>
+            <p class="notice">
+                Office hours shown are sample hours for this project.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<!-- REVIEW APPOINTMENT -->
+<dialog id="reviewDialog">
+    <h2>Review Appointment</h2>
+    <p id="reviewInfo"></p>
+
+    <form id="reviewForm">
+        <label>
+            Status
+            <select id="reviewStatus" required>
+                <option>Pending</option>
+                <option>Confirmed</option>
+                <option>Rescheduled</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+        </label>
+
+        <div class="form-grid section">
+            <label>
+                Date
+                <input type="date" id="reviewDate" required>
+            </label>
+
+            <label>
+                Time
+                <input id="reviewTime" required>
+            </label>
+        </div>
+
+        <div class="buttons">
+            <button type="submit">Save Changes</button>
+            <button type="button" class="secondary"
+                    onclick="reviewDialog.close()">
+                Close
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<!-- REVIEW COMPLAINT -->
+<dialog id="caseDialog">
+    <h2>Review Complaint</h2>
+    <p id="caseInfo"></p>
+
+    <form id="caseForm">
+        <label>
+            Case Status
+            <select id="caseStatus" required>
+                <option>Pending</option>
+                <option>Rescheduled</option>
+                <option>Resolved</option>
+                <option>Referred</option>
+            </select>
+        </label>
+
+        <div class="buttons">
+            <button type="submit">Save Status</button>
+            <button type="button" class="secondary"
+                    onclick="caseDialog.close()">
+                Close
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<footer>
+    B.A.S.S. · Barangay Sta. Cruz · Naga City
+</footer>
+
+</body>
+</html>
