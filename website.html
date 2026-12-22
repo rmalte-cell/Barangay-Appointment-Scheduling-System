@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.A.S.S. | Barangay Appointment Scheduling System</title>
+<style>
+        * {
+            box-sizing: border-box;
+            border-radius: 0;
+        }
+
+        :root {
+            --green: #24584b;
+            --dark: #1e302a;
+            --background: #f4f5f1;
+            --white: #ffffff;
+            --text: #25332d;
+            --muted: #65716a;
+            --line: #d4dbd5;
+            --light: #e8efe9;
+            --gold: #a47635;
+            --red: #a43e36;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font: 15px/1.5 Arial, sans-serif;
+        }
+
+        a {
+            color: var(--green);
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button, .button {
+            border: 1px solid var(--green);
+            background: var(--green);
+            color: white;
+            padding: 11px 17px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .button:hover {
+            background: var(--dark);
+        }
+
+        .secondary {
+            background: white;
+            color: var(--green);
+        }
+
+        .secondary:hover {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid var(--line);
+            padding: 11px;
+            background: white;
+            color: var(--text);
+        }
+
+        input:focus, select:focus, textarea:focus,
+        button:focus-visible, a:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 2px;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        h1 {
+            font: 42px/1.15 Georgia, serif;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font: 28px/1.2 Georgia, serif;
+            margin-bottom: 14px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        .top {
+            background: var(--dark);
+            color: white;
+            padding: 9px 5%;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .header {
+            background: white;
+            padding: 18px 5%;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mark {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border: 2px solid var(--green);
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .brand strong {
+            display: block;
+            font-size: 19px;
+        }
+
+        .brand small {
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav button {
+            color: var(--green);
+            background: white;
+            border: 1px solid transparent;
+            padding: 9px 13px;
+        }
+
+        nav button.active {
+            background: var(--light);
+            border-color: var(--line);
+        }
+
+        nav button:hover {
+            background: var(--light);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 34px 24px 60px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            background: var(--green);
+            color: white;
+            padding: 40px;
+            border-left: 6px solid var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            color: #e1eae3;
+            max-width: 620px;
+        }
+
+        .hero .secondary {
+            margin-top: 8px;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .card, .panel {
+            background: white;
+            border: 1px solid var(--line);
+            padding: 22px;
+        }
+
+        .card .number {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .card p {
+            font-size: 14px;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        label input, label select, label textarea {
+            display: block;
+            margin-top: 6px;
+            font-weight: normal;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 16px;
+        }
+
+        .notice {
+            background: var(--light);
+            border-left: 3px solid var(--green);
+            padding: 12px 15px;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            margin-bottom: 16px;
+            border: 1px solid var(--green);
+            background: var(--light);
+        }
+
+        .hours {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid var(--line);
+            padding: 18px;
+        }
+
+        .stat small {
+            color: var(--muted);
+            font-weight: bold;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .stat strong {
+            display: block;
+            font: 34px Georgia, serif;
+            color: var(--green);
+            margin-top: 8px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            text-align: left;
+        }
+
+        th, td {
+            border-bottom: 1px solid var(--line);
+            padding: 12px 10px;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--light);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            background: var(--light);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .Pending {
+            background: #f5ead3;
+            color: #805815;
+        }
+
+        .Confirmed, .Completed, .Resolved {
+            background: #dcebdc;
+            color: #255537;
+        }
+
+        .Rescheduled {
+            background: #e1e7f3;
+            color: #3d5279;
+        }
+
+        .Cancelled, .Referred {
+            background: #f4dfdc;
+            color: #8c342e;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .toolbar select {
+            width: auto;
+        }
+
+        .small-btn {
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        .empty {
+            color: var(--muted);
+            padding: 18px 0;
+        }
+
+        dialog {
+            width: min(460px, 94%);
+            border: 1px solid var(--line);
+            padding: 24px;
+            color: var(--text);
+        }
+
+        dialog::backdrop {
+            background: #15251dbb;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 20px 5%;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .grid, .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .split {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .hero {
+                padding: 26px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            main {
+                padding: 20px 12px 40px;
+            }
+
+            .grid, .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel, .card {
+                padding: 16px;
+            }
+
+            .header {
+                padding: 14px;
+            }
+
+            nav {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="top">
+    BARANGAY STA. CRUZ · NAGA CITY
+</div>
+
+<header class="header">
+    <div class="brand">
+        <div class="mark">SC</div>
+        <div>
+            <strong>B.A.S.S.</strong>
+            <small>Barangay Appointment Scheduling System</small>
+        </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+        <button class="active" data-page="home">Home</button>
+        <button data-page="booking">Appointment</button>
+        <button data-page="complaint">Complaint</button>
+        <button data-page="admin">Admin</button>
+    </nav>
+</header>
+
+<main>
+
+    <div id="message" class="message" role="status"></div>
+
+    <!-- RESIDENT HOME -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="eyebrow">COMMUNITY SERVICES</div>
+            <h1>Barangay Appointment Scheduling</h1>
+            <p>
+                Request documents, schedule a visit, and submit
+                community concerns through the Barangay Sta. Cruz
+                service portal.
+            </p>
+            <button class="secondary" data-page="booking">
+                Book an appointment
+            </button>
+        </div>
+
+        <h2>Barangay Services</h2>
+
+        <div class="grid">
+            <article class="card">
+                <div class="number">01 / DOCUMENT</div>
+                <h3>Barangay Clearance</h3>
+                <p>Request a clearance for official purposes.</p>
+                <button class="secondary small-btn"
+                        onclick="selectService('Barangay Clearance')">
+                    Request
+                </button>
+            </article>
+
+            <article class="card">
+                <div class="number">02 / DOCUMENT</div>
+                <h3>Certificate of Residency</h3>
+                <p>Request proof of residence in the barangay.</p>
+                <button class="secondary small-btn"
+                        onclick="selectService('Certificate of Residency')">
+                    Request
+                </button>
+            </article>
+
+            <article class="card">
+                <div class="number">03 / DOCUMENT</div>
+                <h3>Certificate of Indigency</h3>
+                <p>Request a certificate for assistance applications.</p>
+                <button class="secondary small-btn"
+                        onclick="selectService('Certificate of Indigency')">
+                    Request
+                </button>
+            </article>
+
+            <article class="card">
+                <div class="number">04 / CONCERN</div>
+                <h3>Community Complaint</h3>
+                <p>Submit a general concern for staff review.</p>
+                <button class="secondary small-btn"
+                        data-page="complaint">
+                    Open form
+                </button>
+            </article>
+        </div>
+
+        <div class="section panel">
+            <h2>Office Hours</h2>
+            <div class="hours">
+                <span>Monday to Friday</span>
+                <span>8:00 AM – 5:00 PM</span>
+            </div>
+            <div class="hours">
+                <span>Lunch break</span>
+                <span>12:00 PM – 1:00 PM</span>
+            </div>
+            <div class="hours">
+                <span>Saturday and Sunday</span>
+                <span>Closed</span>
+            </div>
+            <p class="notice">
+                Office hours shown are sample hours for this project.
+            </p>
+        </div>
+    </section>
+
+    <!-- APPOINTMENT FORM -->
+    <section id="booking" class="page">
+        <div class="split">
+            <div class="panel">
+                <h2>Book an Appointment</h2>
+                <p>Enter your details and preferred schedule.</p>
+
+                <form id="bookingForm">
+                    <div class="form-grid">
+                        <label class="full">
+                            Resident Name
+                            <input name="resident" required
+                                   placeholder="Sample Person 01">
+                        </label>
+
+                        <label>
+                            Contact Number
+                            <input name="contact" type="tel" required
+                                   placeholder="09XXXXXXXXX">
+                        </label>
+
+                        <label>
+                            Barangay Zone
+                            <select name="zone" required>
+                                <option value="">Select zone</option>
+                                <option>Zone 1</option>
+                                <option>Zone 2</option>
+                                <option>Zone 3</option>
+                                <option>Zone 4</option>
+                                <option>Zone 5</option>
+                                <option>Zone 6</option>
+                                <option>Zone 7</option>
+                            </select>
+                        </label>
+
+                        <label class="full">
+                            Document Service
+                            <select name="service" id="service" required>
+                                <option value="">Select service</option>
+                                <option>Barangay Clearance</option>
+                                <option>Certificate of Residency</option>
+                                <option>Certificate of Indigency</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Preferred Date
+                            <input type="date" name="date"
+                                   id="bookingDate" required>
+                        </label>
+
+                        <label>
+                            Preferred Time
+                            <select name="time" required>
+                                <option value="">Select time</option>
+                                <option>8:00 AM</option>
+                                <option>9:00 AM</option>
+                                <option>10:00 AM</option>
+                                <option>11:00 AM</option>
+                                <option>1:00 PM</option>
+                                <option>2:00 PM</option>
+                                <option>3:00 PM</option>
+                                <option>4:00 PM</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="buttons">
+                        <button type="submit">Submit Request</button>
+                        <button type="reset" class="secondary">Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <aside class="panel">
+                <h3>Appointment Information</h3>
+                <p>
+                    Your request will be marked Pending until
+                    staff review your preferred schedule.
+                </p>
+                <p>
+                    Bring a valid ID and any required documents
+                    when visiting the barangay hall.
+                </p>
+                <div class="notice">
+                    This project saves records in this browser.
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- COMPLAINT FORM -->
+    <section id="complaint" class="page">
+        <div class="panel">
+            <h2>Complaint Sample</h2>
+            <p>Provide general information for staff review.</p>
+
+            <form id="complaintForm">
+                <div class="form-grid">
+                    <label>
+                        Complainant
+                        <input name="complainant" required
+                               placeholder="Sample Person 01">
+                    </label>
+
+                    <label>
+                        Respondent (optional)
+                        <input name="respondent"
+                               placeholder="Sample Person 02">
+                    </label>
+
+                    <label>
+                        Zone
+                        <select name="zone" required>
+                            <option value="">Select zone</option>
+                            <option>Zone 1</option>
+                            <option>Zone 2</option>
+                            <option>Zone 3</option>
+                            <option>Zone 4</option>
+                            <option>Zone 5</option>
+                            <option>Zone 6</option>
+                            <option>Zone 7</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Complaint Category
+                        <select name="category" required>
+                            <option value="">Select category</option>
+                            <option>Noise Concern</option>
+                            <option>Property Concern</option>
+                            <option>Community Dispute</option>
+                            <option>Other Concern</option>
+                        </select>
+                    </label>
+
+                    <label class="full">
+                        General Description
+                        <textarea name="description" rows="5"
+                                  required
+                                  placeholder="Enter a brief general concern"></textarea>
+                    </label>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit">Submit Complaint</button>
+                    <button type="reset" class="secondary">Clear</button>
+                </div>
+            </form>
+
+            <div class="notice">
+                Use sample information for this demonstration.
+                Avoid entering confidential statements.
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin" class="page">
+        <h1>Admin Dashboard</h1>
+        <p>Staff Portal · Sample Staff</p>
+
+        <div class="stats">
+            <div class="stat">
+                <small>APPOINTMENTS</small>
+                <strong id="totalCount">0</strong>
+            </div>
+            <div class="stat">
+                <small>PENDING</small>
+                <strong id="pendingCount">0</strong>
+            </div>
+            <div class="stat">
+                <small>CONFIRMED</small>
+                <strong id="confirmedCount">0</strong>
+            </div>
+            <div class="stat">
+                <small>COMPLAINTS</small>
+                <strong id="complaintCount">0</strong>
+            </div>
+        </div>
+
+        <div class="panel section">
+            <h2>Appointment Requests</h2>
+
+            <div class="toolbar">
+                <input id="search" placeholder="Search resident or service"
+                       aria-label="Search appointments">
+                <select id="statusFilter" aria-label="Filter status">
+                    <option value="All">All statuses</option>
+                    <option>Pending</option>
+                    <option>Confirmed</option>
+                    <option>Rescheduled</option>
+                    <option>Completed</option>
+                    <option>Cancelled</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Resident</th>
+                            <th>Service</th>
+                            <th>Schedule</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentRows"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel section">
+            <h2>Complaint Records</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Case ID</th>
+                            <th>Complainant</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintRows"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel section">
+            <h2>Daily Schedule</h2>
+            <label>
+                Choose Date
+                <input type="date" id="scheduleDate">
+            </label>
+
+            <div id="scheduleList" class="section"></div>
+        </div>
+
+        <div class="notice">
+            Demonstration dashboard. Admin access is open for
+            project presentation. A live system needs secure login
+            and a shared database.
+        </div>
+    </section>
+
+</main>
+
+<!-- REVIEW APPOINTMENT -->
+<dialog id="reviewDialog">
+    <h2>Review Appointment</h2>
+    <p id="reviewInfo"></p>
+
+    <form id="reviewForm">
+        <label>
+            Status
+            <select id="reviewStatus" required>
+                <option>Pending</option>
+                <option>Confirmed</option>
+                <option>Rescheduled</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+        </label>
+
+        <div class="form-grid section">
+            <label>
+                Date
+                <input type="date" id="reviewDate" required>
+            </label>
+
+            <label>
+                Time
+                <input id="reviewTime" required>
+            </label>
+        </div>
+
+        <div class="buttons">
+            <button type="submit">Save Changes</button>
+            <button type="button" class="secondary"
+                    onclick="reviewDialog.close()">
+                Close
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<!-- REVIEW COMPLAINT -->
+<dialog id="caseDialog">
+    <h2>Review Complaint</h2>
+    <p id="caseInfo"></p>
+
+    <form id="caseForm">
+        <label>
+            Case Status
+            <select id="caseStatus" required>
+                <option>Pending</option>
+                <option>Rescheduled</option>
+                <option>Resolved</option>
+                <option>Referred</option>
+            </select>
+        </label>
+
+        <div class="buttons">
+            <button type="submit">Save Status</button>
+            <button type="button" class="secondary"
+                    onclick="caseDialog.close()">
+                Close
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<footer>
+    B.A.S.S. · Barangay Sta. Cruz · Naga City
+</footer>
+
+<script>
+    const STORAGE_KEY = "bass_complete_project_v1";
+
+    function localDate() {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Manila",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).formatToParts(new Date());
+
+        const value = type =>
+            parts.find(part => part.type === type).value;
+
+        return ${value("year")}-${value("month")}-${value("day")};
+    }
+
+    function sampleData() {
+        return {
+            appointments: [
+                {
+                    id: "A001",
+                    resident: "Sample Person 01",
+                    contact: "09XXXXXXXXX",
+                    zone: "Zone 1",
+                    service: "Barangay Clearance",
+                    date: localDate(),
+                    time: "8:00 AM",
+                    status: "Pending"
+                },
+                {
+                    id: "A002",
+                    resident: "Sample Person 02",
+                    contact: "09XXXXXXXXX",
+                    zone: "Zone 2",
+                    service: "Certificate of Residency",
+                    date: localDate(),
+                    time: "9:00 AM",
+                    status: "Confirmed"
+                },
+                {
+                    id: "A003",
+                    resident: "Sample Person 03",
+                    contact: "09XXXXXXXXX",
+                    zone: "Zone 3",
+                    service: "Certificate of Indigency",
+                    date: localDate(),
+                    time: "10:00 AM",
+                    status: "Pending"
+                }
+            ],
+            complaints: [
+                {
+                    id: "C001",
+                    complainant: "Sample Person 04",
+                    respondent: "Sample Person 05",
+                    zone: "Zone 4",
+                    category: "Noise Concern",
+                    description: "Sample complaint for demonstration.",
+                    status: "Pending"
+                }
+            ]
+        };
+    }
+
+    function loadData() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed.appointments) &&
+                    Array.isArray(parsed.complaints)) {
+                    return parsed;
+                }
+            }
+        } catch (error) {
+            console.warn("Browser storage unavailable.");
+        }
+
+        return sampleData();
+    }
+
+    let database = loadData();
+    let selectedAppointment = null;
+    let selectedCase = null;
+
+    function saveData() {
+        try {
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(database)
+            );
+            return true;
+        } catch (error) {
+            notify("Browser storage is unavailable. Changes may be lost.");
+            return false;
+        }
+    }
+
+    function notify(text) {
+        const message = document.getElementById("message");
+        message.textContent = text;
+        message.style.display = "block";
+        clearTimeout(notify.timer);
+        notify.timer = setTimeout(() => {
+            message.style.display = "none";
+        }, 6000);
+    }
+
+    function showPage(page) {
+        document.querySelectorAll(".page").forEach(section => {
+            section.classList.toggle("active", section.id === page);
+        });
+
+        document.querySelectorAll("nav [data-page]").forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.page === page
+            );
+        });
+
+        if (page === "admin") {
+            database = loadData();
+            renderAdmin();
+        }
+
+        window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll("[data-page]").forEach(button => {
+        button.addEventListener("click", () => {
+            showPage(button.dataset.page);
+        });
+    });
+
+    function selectService(service) {
+        document.getElementById("service").value = service;
+        showPage("booking");
+    }
+
+    function nextId(prefix, records) {
+        const highest = records.reduce((max, record) => {
+            const number = Number(record.id.slice(1)) || 0;
+            return Math.max(max, number);
+        }, 0);
+
+        return prefix + String(highest + 1).padStart(3, "0");
+    }
+
+    document.getElementById("bookingDate").min = localDate();
+    document.getElementById("scheduleDate").value = localDate();
+
+    document.getElementById("bookingForm")
+        .addEventListener("submit", event => {
+            event.preventDefault();
+
+            const form = Object.fromEntries(
+                new FormData(event.currentTarget)
+            );
+
+            if (form.date < localDate()) {
+                notify("Please choose today or a future date.");
+                return;
+            }
+
+            const day = new Date(form.date + "T12:00:00").getDay();
+
+            if (day === 0 || day === 6) {
+                notify("Please select a weekday.");
+                return;
+            }
+
+            database = loadData();
+
+            const id = nextId("A", database.appointments);
+
+            database.appointments.push({
+                ...form,
+                id,
+                status: "Pending"
+            });
+
+            const saved = saveData();
+
+            if (saved) {
+                event.currentTarget.reset();
+                notify("Appointment " + id + " saved as Pending.");
+            }
+
+            window.scrollTo(0, 0);
+        });
+
+    document.getElementById("complaintForm")
+        .addEventListener("submit", event => {
+            event.preventDefault();
+
+            const form = Object.fromEntries(
+                new FormData(event.currentTarget)
+            );
+
+            if (form.respondent &&
+                form.complainant.trim().toLowerCase() ===
+                form.respondent.trim().toLowerCase()) {
+                notify("Complainant and respondent must be different.");
+                return;
+            }
+
+            database = loadData();
+
+            const id = nextId("C", database.complaints);
+
+            database.complaints.push({
+                ...form,
+                id,
+                status: "Pending"
+            });
+
+            if (saveData()) {
+                event.currentTarget.reset();
+                notify("Complaint " + id + " saved.");
+            }
+
+            window.scrollTo(0, 0);
+        });
+
+    function makeCell(row, value) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+        return cell;
+    }
+
+    function statusCell(row, status) {
+        const cell = document.createElement("td");
+        const tag = document.createElement("span");
+        tag.className = "tag " + status;
+        tag.textContent = status;
+        cell.appendChild(tag);
+        row.appendChild(cell);
+    }
+
+    function actionCell(row, callback) {
+        const cell = document.createElement("td");
+        const button = document.createElement("button");
+
+        button.className = "secondary small-btn";
+        button.textContent = "Review";
+        button.addEventListener("click", callback);
+
+        cell.appendChild(button);
+        row.appendChild(cell);
+    }
+
+    function renderAdmin() {
+        const appointments = database.appointments;
+
+        document.getElementById("totalCount").textContent =
+            appointments.length;
+
+        document.getElementById("pendingCount").textContent =
+            appointments.filter(a => a.status === "Pending").length;
+
+        document.getElementById("confirmedCount").textContent =
+            appointments.filter(a => a.status === "Confirmed").length;
+
+        document.getElementById("complaintCount").textContent =
+            database.complaints.length;
+
+        renderAppointments();
+        renderComplaints();
+        renderSchedule();
+    }
+
+    function renderAppointments() {
+        const body = document.getElementById("appointmentRows");
+        const search = document.getElementById("search")
+            .value.toLowerCase();
+
+        const status = document.getElementById("statusFilter").value;
+
+        body.replaceChildren();
+
+        const records = database.appointments.filter(a => {
+            const matchesSearch =
+                (a.resident + " " + a.service + " " + a.id)
+                    .toLowerCase().includes(search);
+
+            return matchesSearch &&
+                (status === "All" || a.status === status);
+        });
+
+        records.forEach(a => {
+            const row = document.createElement("tr");
+
+            makeCell(row, a.id);
+            makeCell(row, a.resident);
+            makeCell(row, a.service);
+            makeCell(row, a.date + " · " + a.time);
+            statusCell(row, a.status);
+            actionCell(row, () => openReview(a.id));
+
+            body.appendChild(row);
+        });
+
+        if (!records.length) {
+            const row = document.createElement("tr");
+            const cell = makeCell(row, "No matching requests.");
+            cell.colSpan = 6;
+            body.appendChild(row);
+        }
+    }
+
+    function openReview(id) {
+        const a = database.appointments.find(item => item.id === id);
+        if (!a) return;
+
+        selectedAppointment = id;
+
+        document.getElementById("reviewInfo").textContent =
+            a.id + " · " + a.resident + " · " +
+            a.zone + " · " + a.service;
+
+        document.getElementById("reviewStatus").value = a.status;
+        document.getElementById("reviewDate").value = a.date;
+        document.getElementById("reviewTime").value = a.time;
+
+        document.getElementById("reviewDialog").showModal();
+    }
+
+    document.getElementById("reviewForm")
+        .addEventListener("submit", event => {
+            event.preventDefault();
+
+            const a = database.appointments.find(
+                item => item.id === selectedAppointment
+            );
+
+            if (!a) return;
+
+            a.status = document.getElementById("reviewStatus").value;
+            a.date = document.getElementById("reviewDate").value;
+            a.time = document.getElementById("reviewTime").value;
+
+            const saved = saveData();
+
+            document.getElementById("reviewDialog").close();
+            renderAdmin();
+
+            if (saved) notify("Appointment updated.");
+        });
+
+    function renderComplaints() {
+        const body = document.getElementById("complaintRows");
+        body.replaceChildren();
+
+        database.complaints.forEach(c => {
+            const row = document.createElement("tr");
+
+            makeCell(row, c.id);
+            makeCell(row, c.complainant);
+            makeCell(row, c.category);
+            statusCell(row, c.status);
+            actionCell(row, () => openCase(c.id));
+
+            body.appendChild(row);
+        });
+    }
+
+    function openCase(id) {
+        const c = database.complaints.find(item => item.id === id);
+        if (!c) return;
+
+        selectedCase = id;
+
+        document.getElementById("caseInfo").textContent =
+            c.id + " · " + c.category + " · " + c.description;
+
+        document.getElementById("caseStatus").value = c.status;
+        document.getElementById("caseDialog").showModal();
+    }
+
+    document.getElementById("caseForm")
+        .addEventListener("submit", event => {
+            event.preventDefault();
+
+            const c = database.complaints.find(
+                item => item.id === selectedCase
+            );
+
+            if (!c) return;
+
+            c.status = document.getElementById("caseStatus").value;
+
+            const saved = saveData();
+
+            document.getElementById("caseDialog").close();
+            renderAdmin();
+
+            if (saved) notify("Complaint status updated.");
+        });
+
+    function renderSchedule() {
+        const date = document.getElementById("scheduleDate").value;
+        const container = document.getElementById("scheduleList");
+
+        container.replaceChildren();
+
+        const records = database.appointments.filter(a =>
+            a.date === date &&
+            (a.status === "Confirmed" || a.status === "Rescheduled")
+        );
+
+        if (!records.length) {
+            container.textContent = "No scheduled visits for this date.";
+            return;
+        }
+
+        records.forEach(a => {
+            const item = document.createElement("div");
+            item.className = "hours";
+            item.textContent =
+                a.time + " · " + a.resident + " · " + a.service;
+            container.appendChild(item);
+        });
+    }
+
+    document.getElementById("search")
+        .addEventListener("input", renderAppointments);
+
+    document.getElementById("statusFilter")
+        .addEventListener("change", renderAppointments);
+
+    document.getElementById("scheduleDate")
+        .addEventListener("change", renderSchedule);
+
+    window.addEventListener("storage", event => {
+        if (event.key === STORAGE_KEY) {
+            database = loadData();
+            renderAdmin();
+        }
+    });
+
+    renderAdmin();
+</script>
+
+</body>
+</html>
